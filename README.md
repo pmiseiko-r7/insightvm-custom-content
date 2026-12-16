@@ -4,7 +4,7 @@ Custom vulnerability checks for InsightVM and Nexpose, each with its descriptor 
 
 ## Install on a Security Console
 
-You need a console you host yourself, file access to its host and a Global Administrator account. The steps follow Rapid7's guide, [Writing vulnerability checks](https://documentation.rapid7.com/nexpose/tune/writing-vulnerability-checks.htm). They have not yet been run on a live console with these files.
+You need a console you host yourself, file access to its host and a Global Administrator account. The steps follow Rapid7's guide, [Writing vulnerability checks](https://documentation.rapid7.com/nexpose/tune/writing-vulnerability-checks.htm).
 
 1. Copy the files into `<install-dir>/plugins/java/1/CustomScanner/1/` on the console host. `<install-dir>` is usually `/opt/rapid7/nexpose` on Linux and `C:\Program Files\rapid7\nexpose` on Windows.
 
@@ -33,7 +33,7 @@ Scan Engines need nothing installed: the console sends custom checks to its engi
 
 To update, copy the changed files over the installed ones and run `load content` again. When the `.xml` changed, give it a new `modified` date first: the console re-reads a descriptor only when that date differs. It is a date without a time, so two edits on one day need two dates.
 
-To remove, delete the check's three files from the console folder and run `load content`. A distributed Scan Engine keeps the copy it was sent: delete the same files from `plugins/java/1/CustomScanner/1/` under its installation directory and restart it.
+To remove, first stop using any scan template in which the check is the only one enabled: once the check is gone, such a template scans with every check. Then delete the check's three files from the console folder and run `load content`. The console keeps the vulnerability but drops its check and solution. A distributed Scan Engine keeps running the copy it was sent, though the console discards its results: delete the same files from `plugins/java/1/CustomScanner/1/` under its installation directory and restart the engine.
 
 ## Add a check
 
